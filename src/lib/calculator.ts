@@ -18,11 +18,11 @@ export const EMPTY_GRADE_STATE: GradeState = {
 };
 
 export type MentionLabel =
-  | 'Très Bien'
-  | 'Bien'
-  | 'Assez Bien'
-  | 'Passable'
-  | 'Ajourné'
+  | 'Excellent'
+  | 'Very Good'
+  | 'Good'
+  | 'Pass'
+  | 'Not Passed'
   | 'Pending';
 
 export interface SubjectResult {
@@ -122,11 +122,11 @@ export function isInvalidGradeInput(raw: string | undefined): boolean {
 
 export function getMention(average: number | null): MentionLabel {
   if (average === null) return 'Pending';
-  if (average < PASSING_GRADE) return 'Ajourné';
-  if (average >= 16) return 'Très Bien';
-  if (average >= 14) return 'Bien';
-  if (average >= 12) return 'Assez Bien';
-  return 'Passable';
+  if (average < PASSING_GRADE) return 'Not Passed';
+  if (average >= 16) return 'Excellent';
+  if (average >= 14) return 'Very Good';
+  if (average >= 12) return 'Good';
+  return 'Pass';
 }
 
 export function calculateSubjectResult(

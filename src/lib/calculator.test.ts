@@ -83,7 +83,7 @@ describe('calculateSemesterSummary', () => {
     expect(passSummary.passed).toBe(true);
     expect(passSummary.isComplete).toBe(true);
     expect(passSummary.ectsEarned).toBe(30);
-    expect(passSummary.mention).toBe('Passable');
+    expect(passSummary.mention).toBe('Pass');
     expect(passSummary.neededToPass).toBeNull();
 
     const failSummary = calculateSemesterSummary(
@@ -93,7 +93,7 @@ describe('calculateSemesterSummary', () => {
     expect(failSummary.average).toBeCloseTo(9.99, 6);
     expect(failSummary.passed).toBe(false);
     expect(failSummary.ectsEarned).toBe(0);
-    expect(failSummary.mention).toBe('Ajourné');
+    expect(failSummary.mention).toBe('Not Passed');
   });
 
   it('compensates a failed UE when semester average >= 10 (no eliminatory grade)', () => {
@@ -201,16 +201,16 @@ describe('calculateSemesterSummary', () => {
     expect(adsa.isComplete).toBe(true);
   });
 
-  it('assigns official Unistra/UFAZ mentions correctly', () => {
+  it('assigns official UFAZ honors standings correctly', () => {
     expect(getMention(null)).toBe('Pending');
-    expect(getMention(9.99)).toBe('Ajourné');
-    expect(getMention(10)).toBe('Passable');
-    expect(getMention(11.99)).toBe('Passable');
-    expect(getMention(12)).toBe('Assez Bien');
-    expect(getMention(13.99)).toBe('Assez Bien');
-    expect(getMention(14)).toBe('Bien');
-    expect(getMention(15.99)).toBe('Bien');
-    expect(getMention(16)).toBe('Très Bien');
-    expect(getMention(20)).toBe('Très Bien');
+    expect(getMention(9.99)).toBe('Not Passed');
+    expect(getMention(10)).toBe('Pass');
+    expect(getMention(11.99)).toBe('Pass');
+    expect(getMention(12)).toBe('Good');
+    expect(getMention(13.99)).toBe('Good');
+    expect(getMention(14)).toBe('Very Good');
+    expect(getMention(15.99)).toBe('Very Good');
+    expect(getMention(16)).toBe('Excellent');
+    expect(getMention(20)).toBe('Excellent');
   });
 });

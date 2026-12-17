@@ -15,7 +15,7 @@ export interface Assessment {
 export interface Subject {
   id: string;
   name: string;
-  kind: 'Matière' | 'EC';
+  kind: 'Course' | 'Module';
   coef: number;
   assessments: Assessment[];
   directEntryOnly?: boolean;
@@ -44,21 +44,21 @@ export const EVAL_NATURE_LABELS: Record<EvalNature, string> = {
   EO: 'Oral Exam',
   PE: 'Written Report',
   PR: 'Project',
-  QC: 'MCQ',
+  QC: 'Multiple Choice',
   S: 'Defense',
-  A: 'Other',
+  A: 'Assessment',
 };
 
 export const CONVOCATION_LABELS: Record<EvalConvocation, string> = {
-  AC: 'Formal (AC)',
-  SC: 'Continuous (SC)',
+  AC: 'Formal Exam',
+  SC: 'Continuous',
 };
 
 export const CURRICULUM: Record<'s1' | 's2', Semester> = {
   s1: {
     id: 's1',
     shortName: 'Semester 1',
-    name: 'M1 Data Sciences & AI — Semester 1',
+    name: 'M1 Data Science & AI — Semester 1',
     academicYear: '2026–2027',
     totalEcts: 30,
     ues: [
@@ -71,12 +71,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-math',
             name: 'Mathematical Methods and Statistical Analysis',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's1-math-ct',
-                label: 'Contrôle terminal',
+                label: 'Final Exam',
                 coef: 1.5,
                 convocation: 'AC',
                 nature: 'ET',
@@ -84,7 +84,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's1-math-ee',
-                label: 'Épreuve écrite',
+                label: 'Written Exam',
                 coef: 1.5,
                 convocation: 'SC',
                 nature: 'ET',
@@ -103,12 +103,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-adsa',
             name: 'Advanced Data Structure and Algorithms',
-            kind: 'EC',
+            kind: 'Module',
             coef: 3,
             assessments: [
               {
                 id: 's1-adsa-final',
-                label: '1. Final exam on paper',
+                label: '1. Final Exam on Paper',
                 coef: 0.5,
                 convocation: 'AC',
                 nature: 'ET',
@@ -117,14 +117,14 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's1-adsa-mid',
-                label: '2. Intermediate examination',
+                label: '2. Midterm Examination',
                 coef: 0.3,
                 convocation: 'AC',
                 nature: 'ET',
               },
               {
                 id: 's1-adsa-cc',
-                label: '3. Contrôle continu',
+                label: '3. Continuous Assessment',
                 coef: 0.2,
                 convocation: 'AC',
                 nature: 'ET',
@@ -134,19 +134,19 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-dmml',
             name: 'Data Management for Machine Learning',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's1-dmml-report',
-                label: 'Written report with presentation',
+                label: 'Written Report with Presentation',
                 coef: 0.5,
                 convocation: 'AC',
                 nature: 'A',
               },
               {
                 id: 's1-dmml-exam',
-                label: 'Written examination',
+                label: 'Written Examination',
                 coef: 0.5,
                 convocation: 'AC',
                 nature: 'ET',
@@ -156,19 +156,19 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-python',
             name: 'Project-mode Applied Programming in Python',
-            kind: 'EC',
+            kind: 'Module',
             coef: 3,
             assessments: [
               {
                 id: 's1-python-proj',
-                label: 'Mini-projet',
+                label: 'Mini-Project',
                 coef: 1.5,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's1-python-hw',
-                label: 'Homework returned',
+                label: 'Submitted Homework',
                 coef: 1.5,
                 convocation: 'AC',
                 nature: 'A',
@@ -186,26 +186,26 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-img',
             name: 'Image Analysis',
-            kind: 'EC',
+            kind: 'Module',
             coef: 3,
             assessments: [
               {
                 id: 's1-img-proj',
-                label: 'Mini-projet',
+                label: 'Mini-Project',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's1-img-online',
-                label: 'Online evaluation',
+                label: 'Online Evaluation',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's1-img-ct',
-                label: 'Terminal control',
+                label: 'Final Exam',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'ET',
@@ -225,12 +225,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-ds',
             name: 'Introduction to Data Science',
-            kind: 'EC',
+            kind: 'Module',
             coef: 3,
             assessments: [
               {
                 id: 's1-ds-final',
-                label: 'Final exam',
+                label: 'Final Exam',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'ET',
@@ -238,14 +238,14 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's1-ds-mp1',
-                label: 'Mini project 1',
+                label: 'Mini-Project 1',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's1-ds-mp2',
-                label: 'Mini project 2',
+                label: 'Mini-Project 2',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
@@ -255,12 +255,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-dl',
             name: 'Introduction to Deep Learning',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's1-dl-mid',
-                label: 'Contrôle intermédiaire',
+                label: 'Midterm Exam',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'ET',
@@ -268,7 +268,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's1-dl-ct',
-                label: 'Contrôle Terminal',
+                label: 'Final Exam',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'ET',
@@ -276,7 +276,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's1-dl-proj',
-                label: 'Projet (2 mini-projets)',
+                label: 'Project (2 Mini-Projects)',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'PR',
@@ -294,7 +294,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-pw1',
             name: 'Project Work 1',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 4,
             directEntryOnly: true,
             assessments: [
@@ -315,17 +315,17 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
         ects: 6,
         coef: 5,
         coefNote:
-          'Maquette prints Coef 5 (English 3 + Comm & Mgmt 2) and ECTS 6. Use the weighting toggle above to compare.',
+          'Official syllabus lists Weight 5 (English 3 + Comm & Mgmt 2) and 6 ECTS. Use the weighting switch above to compare.',
         subjects: [
           {
             id: 's1-sub-eng1',
             name: 'English',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's1-eng1-oral',
-                label: 'Oral',
+                label: 'Oral Exam',
                 coef: 1.25,
                 convocation: 'SC',
                 nature: 'EO',
@@ -333,14 +333,14 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's1-eng1-hw',
-                label: 'Homework returned',
+                label: 'Submitted Homework',
                 coef: 0.5,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's1-eng1-ct',
-                label: 'Terminal control',
+                label: 'Final Exam',
                 coef: 1.25,
                 convocation: 'AC',
                 nature: 'ET',
@@ -351,7 +351,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's1-sub-comm',
             name: 'Communication & Management',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 2,
             assessments: [
               {
@@ -371,7 +371,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
   s2: {
     id: 's2',
     shortName: 'Semester 2',
-    name: 'M1 Data Sciences & AI — Semester 2',
+    name: 'M1 Data Science & AI — Semester 2',
     academicYear: '2026–2027',
     totalEcts: 30,
     ues: [
@@ -384,12 +384,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-orm',
             name: 'Operational Research and Modelling',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 1,
             assessments: [
               {
                 id: 's2-orm-ct',
-                label: 'Terminal control',
+                label: 'Final Exam',
                 coef: 1.5,
                 convocation: 'AC',
                 nature: 'ET',
@@ -398,7 +398,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-orm-written',
-                label: 'Written exam',
+                label: 'Written Exam',
                 coef: 1.5,
                 convocation: 'SC',
                 nature: 'A',
@@ -417,26 +417,26 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-dmp',
             name: 'Data Mining and Processing',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-dmp-tp',
-                label: 'TP noté',
+                label: 'Graded Lab Work',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's2-dmp-sout',
-                label: 'Soutenance de Projet',
+                label: 'Project Defense',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'S',
               },
               {
                 id: 's2-dmp-exam',
-                label: 'Individual written examination',
+                label: 'Individual Written Examination',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'ET',
@@ -447,12 +447,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-mas',
             name: 'Multi-agent Systems and Collective Intelligence',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-mas-pres',
-                label: 'Présentation',
+                label: 'Presentation',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'EO',
@@ -460,14 +460,14 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-mas-bib',
-                label: 'Bibliographic report',
+                label: 'Bibliographic Report',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'PE',
               },
               {
                 id: 's2-mas-proj',
-                label: 'Projet',
+                label: 'Project',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'PR',
@@ -477,12 +477,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-mmd',
             name: 'Management and Processing of Massive Data',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-mmd-pw',
-                label: 'Practical work',
+                label: 'Practical Work',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
@@ -490,7 +490,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-mmd-mid',
-                label: 'Midterm',
+                label: 'Midterm Quiz',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'QC',
@@ -498,7 +498,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-mmd-final',
-                label: 'Final exam',
+                label: 'Final Exam',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'A',
@@ -509,12 +509,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-sai',
             name: 'Symbolic AI and Explainability',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-sai-report',
-                label: 'Written report',
+                label: 'Written Report',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'PE',
@@ -540,12 +540,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-pp',
             name: 'Parallel Programming',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-pp-ct',
-                label: 'Contrôle terminal',
+                label: 'Final Exam',
                 coef: 1,
                 convocation: 'AC',
                 nature: 'ET',
@@ -554,7 +554,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-pp-online',
-                label: 'Évaluation en ligne',
+                label: 'Online Evaluation',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'ET',
@@ -562,7 +562,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-pp-proj',
-                label: 'Mini-projet',
+                label: 'Mini-Project',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'A',
@@ -572,19 +572,19 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-meta',
             name: 'Meta-heuristic Algorithms',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-meta-oral',
-                label: '2 présentations orales',
+                label: '2 Oral Presentations',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'PR',
               },
               {
                 id: 's2-meta-rep',
-                label: '2 rapports',
+                label: '2 Reports',
                 coef: 1,
                 convocation: 'SC',
                 nature: 'PE',
@@ -594,19 +594,19 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-se',
             name: 'Software Engineering and Advanced Development Techniques (UFAZ)',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-se-qcm',
-                label: 'QCM',
+                label: 'Multiple Choice Quiz',
                 coef: 0.2,
                 convocation: 'AC',
                 nature: 'QC',
               },
               {
                 id: 's2-se-written',
-                label: 'Épreuve écrite',
+                label: 'Written Exam',
                 coef: 0.5,
                 convocation: 'AC',
                 nature: 'ET',
@@ -614,7 +614,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-se-prac',
-                label: 'Évaluation pratiques',
+                label: 'Practical Evaluation',
                 coef: 0.3,
                 convocation: 'SC',
                 nature: 'A',
@@ -632,8 +632,8 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
         subjects: [
           {
             id: 's2-sub-pw2',
-            name: 'Project work 2',
-            kind: 'Matière',
+            name: 'Project Work 2',
+            kind: 'Course',
             coef: 3,
             directEntryOnly: true,
             assessments: [
@@ -657,12 +657,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
           {
             id: 's2-sub-eng2',
             name: 'English 2',
-            kind: 'Matière',
+            kind: 'Course',
             coef: 3,
             assessments: [
               {
                 id: 's2-eng2-ct',
-                label: 'Terminal control',
+                label: 'Final Exam',
                 coef: 1.25,
                 convocation: 'AC',
                 nature: 'ET',
@@ -670,14 +670,14 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               },
               {
                 id: 's2-eng2-hw',
-                label: 'Homework returned',
+                label: 'Submitted Homework',
                 coef: 0.25,
                 convocation: 'SC',
                 nature: 'A',
               },
               {
                 id: 's2-eng2-oral',
-                label: 'Oral',
+                label: 'Oral Exam',
                 coef: 1.25,
                 convocation: 'SC',
                 nature: 'EO',

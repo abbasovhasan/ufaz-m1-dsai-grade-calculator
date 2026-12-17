@@ -30,11 +30,11 @@ export function SummaryBanner({ summary }: SummaryBannerProps) {
     if (isComplete) {
       if (passed) {
         statusClass = 'status-pass';
-        statusTitle = 'SEMESTER PASSED (VALIDÉ)';
+        statusTitle = 'SEMESTER PASSED';
         statusSubtitle = `Congratulations! Your average is ${formatGrade(average)}/20 (${mention}) — all ${semester.totalEcts} ECTS validated.`;
       } else {
         statusClass = 'status-fail';
-        statusTitle = 'SEMESTER NOT PASSED (AJOURNÉ)';
+        statusTitle = 'SEMESTER NOT PASSED';
         statusSubtitle = `Average is ${formatGrade(average)}/20 — ${(PASSING_GRADE - average).toFixed(2)} points below 10.00/20.`;
       }
     } else if (passed) {
@@ -107,11 +107,11 @@ export function SummaryBanner({ summary }: SummaryBannerProps) {
 
       <div className="summary-stats">
         <div className="stat-item">
-          <span className="stat-label">Mention</span>
+          <span className="stat-label">Honors Standing</span>
           <span className="stat-value">{mention}</span>
         </div>
         <div className="stat-item">
-          <span className="stat-label">ECTS Validated</span>
+          <span className="stat-label">ECTS Earned</span>
           <span className="stat-value">
             {ectsEarned} / {semester.totalEcts}
           </span>
@@ -132,20 +132,20 @@ export function SummaryBanner({ summary }: SummaryBannerProps) {
       {hasAnyGrade && !passed && rattrapageCandidates.length > 0 && (
         <div className="rattrapage-box" role="status">
           <div className="rattrapage-header">
-            <strong>Rattrapage (Resit) Eligible Subjects</strong>
-            <span className="rattrapage-rule">Max 2 substitution exams per semester</span>
+            <strong>Retake Exam Eligible Subjects</strong>
+            <span className="rattrapage-rule">Max 2 retake exams per semester</span>
           </div>
           <p className="rattrapage-desc">
             Per UFAZ 2026–2027 rules, when your semester average is below 10, you may retake up to{' '}
-            <strong>2 subjects</strong> with a grade &lt; 10 inside a UE whose average is also &lt; 10
-            (requires ≤ 25% unjustified absences):
+            <strong>2 subjects</strong> with a grade &lt; 10 inside a course unit whose average is
+            also &lt; 10 (requires ≤ 25% unjustified absences):
           </p>
           <ul className="rattrapage-list">
             {rattrapageCandidates.map((item) => (
               <li key={item.subjectId}>
                 <span className="rattrapage-subject">{item.subjectName}</span>
                 <span className="rattrapage-meta">
-                  {formatGrade(item.subjectAverage)}/20 · UE {item.ueName} (
+                  {formatGrade(item.subjectAverage)}/20 · Unit: {item.ueName} (
                   {formatGrade(item.ueAverage)}/20)
                 </span>
               </li>

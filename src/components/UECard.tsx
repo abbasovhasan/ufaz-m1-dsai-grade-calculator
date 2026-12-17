@@ -64,9 +64,9 @@ function SubjectBlock({
             {isRattrapageEligible && (
               <span
                 className="badge badge-rattrapage"
-                title="Eligible for substitution exam if semester average < 10"
+                title="Eligible for a retake exam if your semester average is below 10"
               >
-                Rattrapage Eligible
+                Retake Eligible
               </span>
             )}
           </div>
@@ -74,7 +74,7 @@ function SubjectBlock({
             <span>{subject.kind}</span>
             <span>·</span>
             <span>
-              Coef {subject.coef} ({formatPercent(subject.coef, totalUeSubCoef)} of UE)
+              Weight {subject.coef} ({formatPercent(subject.coef, totalUeSubCoef)} of unit)
             </span>
           </div>
         </div>
@@ -134,7 +134,7 @@ function SubjectBlock({
                   </label>
                   <div className="assessment-tags">
                     <span className="tag tag-weight">
-                      {formatPercent(assessment.coef, totalAssessCoef)} (coef{' '}
+                      {formatPercent(assessment.coef, totalAssessCoef)} (weight{' '}
                       {assessment.coef})
                     </span>
                     <span className="tag">
@@ -149,9 +149,9 @@ function SubjectBlock({
                     {assessment.reportedToResit && (
                       <span
                         className="tag tag-rep"
-                        title="Grade reported to second session if applicable"
+                        title="Grade can carry over to second session if applicable"
                       >
-                        Rep.
+                        Carry-over
                       </span>
                     )}
                   </div>
@@ -258,7 +258,7 @@ export function UECard({
           </span>
           <div>
             <div className="ue-title-row">
-              <h2 className="ue-title">UE {ue.name}</h2>
+              <h2 className="ue-title">{ue.name}</h2>
               <span className={`badge ${badgeClass}`}>{badgeText}</span>
             </div>
             <div className="ue-meta">

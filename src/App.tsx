@@ -309,23 +309,23 @@ export function App() {
         <section className="toolbar" aria-label="Calculator tools">
           <div className="toolbar-group">
             {data.activeSemester === 's1' && (
-              <div className="weight-switch" role="group" aria-label="UE Weighting mode">
-                <span className="weight-switch-label">UE Weights:</span>
+              <div className="weight-switch" role="group" aria-label="Unit weighting mode">
+                <span className="weight-switch-label">Unit Weights:</span>
                 <button
                   type="button"
                   className={`chip-btn ${data.weightMode === 'coef' ? 'active' : ''}`}
                   onClick={() => setWeightMode('coef')}
-                  title="Use the exact Coef column from the maquette (Soft Skills 1 = 5, total = 29)"
+                  title="Use the exact weight column from the syllabus (Soft Skills 1 = 5, total = 29)"
                 >
-                  Maquette Coef (29)
+                  Syllabus Weight (29)
                 </button>
                 <button
                   type="button"
                   className={`chip-btn ${data.weightMode === 'ects' ? 'active' : ''}`}
                   onClick={() => setWeightMode('ects')}
-                  title="Weight each UE by its ECTS value (Soft Skills 1 = 6, total = 30)"
+                  title="Weight each unit by its ECTS credits (Soft Skills 1 = 6, total = 30)"
                 >
-                  ECTS (30)
+                  ECTS Credits (30)
                 </button>
               </div>
             )}
@@ -411,9 +411,9 @@ export function App() {
             browser and never leave your device.
           </p>
           <p className="footer-muted">
-            Based on Université de Strasbourg / UFAZ <em>Règlement des études 2026–2027</em> — M1
-            Informatique, Data Sciences & AI. Unofficial student tool; verify final results with
-            the semester jury.
+            Based on the official UFAZ / University of Strasbourg 2026–2027 Study Regulations — M1
+            Data Science & AI. Unofficial student tool; verify final results with the semester
+            exam board.
           </p>
         </div>
       </footer>
