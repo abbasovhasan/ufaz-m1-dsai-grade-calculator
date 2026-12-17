@@ -30,6 +30,13 @@ function formatPercent(part: number, total: number): string {
   return Number.isInteger(pct) ? `${pct}%` : `${pct.toFixed(1)}%`;
 }
 
+function formatOutOf20Points(part: number, total: number): string {
+  if (total <= 0) return '0';
+  const pts = (part / total) * 20;
+  const rounded = Math.round(pts * 10) / 10;
+  return Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(1);
+}
+
 function SubjectBlock({
   subjectResult,
   totalUeSubCoef,
@@ -97,6 +104,8 @@ function SubjectBlock({
         </div>
       </div>
 
+      {subject.note && <p className="subject-note">{subject.note}</p>}
+
       {usedOverride ? (
         <div className="assessment-list">
           <div className="assessment-row override-row">
@@ -134,8 +143,8 @@ function SubjectBlock({
                   </label>
                   <div className="assessment-tags">
                     <span className="tag tag-weight">
-                      {formatPercent(assessment.coef, totalAssessCoef)} (weight{' '}
-                      {assessment.coef})
+                      {formatPercent(assessment.coef, totalAssessCoef)} (
+                      {formatOutOf20Points(assessment.coef, totalAssessCoef)}/20 pts)
                     </span>
                     <span className="tag">
                       {EVAL_NATURE_LABELS[assessment.nature]}

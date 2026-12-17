@@ -797,7 +797,8 @@ input {
   gap: 16px;
 }
 
-.ue-note {
+.ue-note,
+.subject-note {
   margin: 0;
   font-size: 0.8rem;
   color: var(--text-secondary);
@@ -805,6 +806,10 @@ input {
   border: 1px solid var(--primary-border);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
+}
+
+.subject-note {
+  margin-bottom: 10px;
 }
 
 /* Subjects */

@@ -201,6 +201,32 @@ describe('calculateSemesterSummary', () => {
     expect(adsa.isComplete).toBe(true);
   });
 
+  it('weights Mathematical Methods and Statistical Analysis as 60% Final (12/20 pts) and 40% Written (8/20 pts)', () => {
+    const finalOnlyMax: GradeState = {
+      assessments: {
+        's1-math-ct': '20',
+        's1-math-ee': '0',
+      },
+      subjectOverrides: {},
+      useOverride: {},
+    };
+    const summaryFinal = calculateSemesterSummary(CURRICULUM.s1, finalOnlyMax);
+    const mathUeFinal = summaryFinal.ueResults.find((u) => u.ue.id === 's1-ue-math')!;
+    expect(mathUeFinal.average).toBeCloseTo(12, 6);
+
+    const writtenOnlyMax: GradeState = {
+      assessments: {
+        's1-math-ct': '0',
+        's1-math-ee': '20',
+      },
+      subjectOverrides: {},
+      useOverride: {},
+    };
+    const summaryWritten = calculateSemesterSummary(CURRICULUM.s1, writtenOnlyMax);
+    const mathUeWritten = summaryWritten.ueResults.find((u) => u.ue.id === 's1-ue-math')!;
+    expect(mathUeWritten.average).toBeCloseTo(8, 6);
+  });
+
   it('assigns official UFAZ honors standings correctly', () => {
     expect(getMention(null)).toBe('Pending');
     expect(getMention(9.99)).toBe('Not Passed');

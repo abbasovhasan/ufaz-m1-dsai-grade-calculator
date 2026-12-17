@@ -19,6 +19,7 @@ export interface Subject {
   coef: number;
   assessments: Assessment[];
   directEntryOnly?: boolean;
+  note?: string;
 }
 
 export interface UE {
@@ -73,11 +74,12 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
             name: 'Mathematical Methods and Statistical Analysis',
             kind: 'Course',
             coef: 3,
+            note: 'Updated per professor: Final Exam counts for 60% (12/20 pts) and Written Exam counts for 40% (8/20 pts).',
             assessments: [
               {
                 id: 's1-math-ct',
                 label: 'Final Exam',
-                coef: 1.5,
+                coef: 1.8,
                 convocation: 'AC',
                 nature: 'ET',
                 duration: '1h30',
@@ -85,7 +87,7 @@ export const CURRICULUM: Record<'s1' | 's2', Semester> = {
               {
                 id: 's1-math-ee',
                 label: 'Written Exam',
-                coef: 1.5,
+                coef: 1.2,
                 convocation: 'SC',
                 nature: 'ET',
                 duration: '1h30',
